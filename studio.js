@@ -5,13 +5,14 @@ try{draft=JSON.parse(localStorage.getItem(draftKey))||draft}catch{}
 function releaseDemo(){if(demoUrl)URL.revokeObjectURL(demoUrl);demoUrl=''}
 function studio(mode='video'){
  releaseDemo()
- show('Creator Mode',`<div class="actions"><button id="vtab" class="${mode==='video'?'blue':''}">Video studio</button><button id="ptab" class="${mode==='post'?'blue':''}">Journal composer</button><button id="photosTab" class="${mode==='photos'?'blue':''}">Photos</button><button id="omerTab" class="${mode==='omer'?'blue':''}">Mini Ömer</button><button id="ttab">Skill tree editor</button></div><p>Private preview in this browser. Publishing requires a GitHub commit.</p><div id="editor"></div>`,true)
+ show('Creator Mode',`<div class="actions"><button id="projectTab" class="${mode==='projects'?'blue':''}">Projects</button><button id="vtab" class="${mode==='video'?'blue':''}">Video studio</button><button id="ptab" class="${mode==='post'?'blue':''}">Journal composer</button><button id="photosTab" class="${mode==='photos'?'blue':''}">Photos</button><button id="omerTab" class="${mode==='omer'?'blue':''}">Mini Ömer</button><button id="ttab">Skill tree editor</button></div><p>Private preview in this browser. Publishing requires a GitHub commit.</p><div id="editor"></div>`,true)
  $('#ttab').onclick=()=>{dlg.close();editMode=true;linkMode=false;sourceId=null;if(location.hash==='#skills')route();else location.hash='skills'}
+ $('#projectTab').onclick=()=>studio('projects')
  $('#vtab').onclick=()=>studio()
  $('#ptab').onclick=()=>studio('post')
  $('#photosTab').onclick=()=>studio('photos')
  $('#omerTab').onclick=()=>studio('omer')
- ;({video:videoEditor,post:postEditor,photos:photoEditor,omer:omerEditor})[mode]()
+ ;({projects:projectEditor,video:videoEditor,post:postEditor,photos:photoEditor,omer:omerEditor})[mode]()
 }
 $('#studio').onclick=()=>studio()
 addEventListener('keydown',e=>{if(e.altKey&&e.code==='KeyS'){e.preventDefault();if(dlg.open)dlg.close();else studio()}})
@@ -27,7 +28,7 @@ function videoEditor(){
   const title=$('#vtitle').value.trim()||'Project demo'
   if(play)$('#player').innerHTML=src?media(demoUrl||src,title):''
   $('#snippet').value=src?JSON.stringify({title,src},null,2):''
-  $('#steps').textContent=src?move+' In data.js, find project "'+$('#choose').value+'". Add this object inside its videos array, using a comma between entries. Commit data.js and any new file to your Pages branch.':'Choose an MP4, WebM or HTTPS URL.'
+  $('#steps').textContent=src?move+' In Creator Mode → Projects, select '+$('#choose').selectedOptions[0].textContent+' and add a video using the title and source above. Export projects.js and commit it with any local clip.':'Choose an MP4, WebM or HTTPS URL.'
  }
  function pick(f){
   if(!f)return

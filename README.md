@@ -6,6 +6,12 @@
 
 Haritayı sürükle, tekerlek veya iki parmakla yakınlaştır. Shift tuşuyla sürükleyerek bakış açısını değiştir. Fit all açık grupları ekrana sığdırır. Collapse all yalnızca başlıkları gösterir.
 
+## Proje editörü
+
+Creator Mode → Projects bölümünde bir proje seç veya New project ile başla. Kapak görseli ve başlık zorunludur. Fotoğraf, açıklama, sonuçlar, teknik özellikler, şema ve video bağlantıları ekleyebilirsin. Move up ve Move down ile sıralamayı düzenle. İlk üç proje ana sayfada görünür.
+
+Save projects bu tarayıcıya kaydeder. Export for GitHub ile projects.js indirip site kökündeki aynı adlı dosyanın yerine yükle. Bu dosya tüm proje listesini ve eklediğin görselleri içerir. Yerel videoları ayrıca assets/videos klasörüne ekle. Restore site projects tarayıcıdaki proje düzenlemelerini siler. Önce dışa aktar.
+
 ## Beceri haritası
 
 Edit map içinde bir beceriye tıkla ve Add subskill ile alt beceri ekle. Örneğin English altında Writing oluştur, My level alanından seviyeyi belirle. Parent skill asıl bağlantıyı belirler. Diğer bağlantılar ek ilişkileri gösterir. Bir beceriyi taşırken alt becerileri de taşınır. Konulara odaklanmak için All topics menüsünü kullan. Done editing ile son düzenlenen beceriye dön. Export map ile progress.js dosyasını indir. Kişisel çalışma notları tarayıcıda kalır.
@@ -47,10 +53,8 @@ Bu klasör doğrudan GitHub Pages üzerinde çalışır. Derleme gerekmez.
 
 ## Düzenleme
 
-- data.js içinde kişisel bilgiler, yetenekler, deneyimler, projeler ve ilk üç İngilizce yazı bulunur. Yeni projeler için mevcut bir nesneyi kopyalayıp benzersiz bir id, media klasöründen bir görsel adı ve diğer alanları gir. Hazır modeller yalnızca relay ve ring için tanımlı. Başka projelerde demo alanını kaldır.
 - CV değiştiğinde assets/cv.pdf ve ilk sayfanın görüntüsü olan assets/cv.webp dosyalarını birlikte güncelle. İletişim bilgilerini yayınlamadan önce kontrol et.
 - Kilit simgesi veya Alt+S yerel editörü açar. Her ziyaretçi editörü kendi tarayıcısında kullanabilir. Site yazma yetkisi vermez. Taslaklar tarayıcı profiline özeldir. Ortak bilgisayarda hassas içerik kaydetme.
-- Video Studio alanına MP4 veya WebM sürükle veya herkese açık YouTube, Vimeo veya HTTPS video bağlantısı gir. Yerel videoyu aracın gösterdiği adla assets/videos içine kopyala. Üretilen nesneyi data.js içindeki seçili projenin videos dizisine ekle. Önceki nesne varsa araya virgül koy. GitHub'a değişen dosyaları gönder. Harici video oynatma, sağlayıcının gömme iznine ve tarayıcı desteğine bağlıdır.
 - Journal composer içinde Markdown yaz. Matematik için Unicode karakterleri ve ayrı satırda $$Q ≈ λ₀ / Δλ$$ kullan. Tam LaTeX derleyicisi yoktur. Optik diyagramları PNG veya WebP olarak ekleyebilirsin. Taslağın metni ve dosya yolları Save draft ile localStorage içine kaydedilir. Eklerin kendisi bilgisayarında kalır.
 - En güncel yayınlanmış sitede Export Post for GitHub ile posts.json indir. Aynı başlık mevcutsa onayla güncellenir. Bu dosya tüm ek yazıları içerir. Depodaki posts.json ile birleştirmeden önce başka değişiklik olup olmadığını kontrol et. Dosyayı köke, ekleri listelenen adlarla assets/media veya assets/videos altına koyup aynı commit ile gönder.
 - index.html dosyasını çift tıklamak hızlı önizleme içindir. file:// üzerinden mevcut posts.json okunmaz ve tarayıcı PDF’yi doğrudan açabilir. Tüm işlevleri denemek için Pages adresini kullan veya Python yüklüyse bu klasörde `python -m http.server 8000 --bind 127.0.0.1` çalıştırıp http://127.0.0.1:8000 adresini aç.

@@ -37,12 +37,12 @@ dlg.onclose=()=>{if(dlg.open)return;inside.replaceChildren();if(typeof releaseDe
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
 wireSound()
 const cvBtn=`<button data-cv>${icon('download')}Download CV (PDF)</button>`
-const cards=()=>P.projects.map(p=>`<a class="glass card" href="#projects/${p.id}"><img src="./assets/media/${p.image}" alt=""><div><small>${esc(p.type)}</small><h3>${esc(p.title)}</h3></div><b>↗</b></a>`).join('')
+const cards=(list=P.projects)=>list.map(p=>`<a class="glass card" href="#projects/${p.id}"><img src="${esc(projectImage(p))}" alt=""><div><small>${esc(p.type)}</small><h3>${esc(p.title)}</h3></div><b>↗</b></a>`).join('')
 function home(){
  return `<section class="hero"><div class="status"><i></i>${esc(P.status)} <span></span>${icon('pin')}${esc(P.location)}</div>
  <h1>${esc(P.name)}</h1><h2>${esc(P.role)}</h2><p>${esc(P.intro)}</p>
  <div class="actions"><a class="btn blue" href="#projects">Explore projects ${icon('arrow')}</a>${cvBtn}</div></section>
- <section class="showcase glass"><div class="row"><h2>Selected projects</h2><a href="#projects">View all ${icon('arrow')}</a></div><div class="cards">${cards()}</div></section>`
+ <section class="showcase glass"><div class="row"><h2>Selected projects</h2><a href="#projects">View all ${icon('arrow')}</a></div><div class="cards">${cards(P.projects.slice(0,3))}</div></section>`
 }
 function experience(){
  return `<div class="row"><h1>Experience</h1>${cvBtn}</div><div class="cols"><div class="timeline">${P.timeline.map(([date,title,org,txt],i)=>`<details class="glass" ${i?'':'open'}><summary><small>${esc(date)}</small><h3>${esc(title)}</h3>${esc(org)}</summary><p>${esc(txt)}</p></details>`).join('')}</div>
@@ -58,12 +58,21 @@ function media(src,title,poster=''){
 }
 function project(id){
  const p=P.projects.find(v=>v.id===id)
- if(!p)return `<h1>Projects</h1><div class="cards projects">${cards()}</div><h2>Video demos</h2><div class="videos">${P.projects.flatMap(v=>v.videos.map((m,i)=>`<section class="glass">${media(m.src,m.title,m.poster)}<h3>${esc(m.title)}</h3><a href="#projects/${v.id}/${i+2}">${esc(v.title)} ↗</a></section>`)).join('')}</div>`
- const slides=[['Concept artwork',`<img alt="AI-generated concept illustration" src="./assets/media/${p.image}">`],['System layout',`<div class="diagram">${p.diagram.map(t=>'<b>'+esc(t)+'</b>').join('<span>→</span>')}</div>`],...p.videos.map(v=>[v.title,media(v.src,v.title,v.poster)])]
- if(p.demo)slides.push([p.demo==='ring'?'Illustrative Lorentzian drop-port response at 1550 nm. This curve is simulated.':'Idealized 4f relay with equal focal lengths. This thin-lens model illustrates inversion.',interactiveDemo(p.demo)])
+ if(!p){
+  const videos=P.projects.flatMap(v=>v.videos.map((m,i)=>`<section class="glass">${media(m.src,m.title,m.poster)}<h3>${esc(m.title)}</h3><a href="#projects/${v.id}/${i+1+(v.diagram.length?1:0)}">${esc(v.title)} ↗</a></section>`))
+  return `<h1>Projects</h1><div class="cards projects">${cards()}</div>`+(videos.length?`<h2>Video demos</h2><div class="videos">${videos.join('')}</div>`:'')
+ }
+ const picture=(src,caption)=>`<img alt="${esc(caption||p.title)}" src="${esc(src)}">`
+ const caption=p.caption??'AI-generated illustration'
+ const slides=[['Cover',picture(projectImage(p),caption),caption]]
+ if(p.diagram.length)slides.push(['System layout',`<div class="diagram">${p.diagram.map(t=>'<b>'+esc(t)+'</b>').join('<span>→</span>')}</div>`,'System layout'])
+ p.videos.forEach((v,i)=>slides.push(['Video '+(i+1),media(v.src,v.title,v.poster),v.title]))
+ if(p.demo)slides.push(['Interactive demo',interactiveDemo(p.demo),p.demo==='ring'?'Illustrative Lorentzian drop-port response at 1550 nm. This curve is simulated.':'Idealized 4f relay with equal focal lengths. This thin-lens model illustrates inversion.'])
+ p.images?.forEach((im,i)=>slides.push(['Photo '+(i+1),picture(im.src,im.caption),im.caption]))
  let index=Number(location.hash.split('/')[2])||0
  if(!slides[index])index=0
- return `<a href="#projects">← All projects</a><h1>${esc(p.title)}</h1><div class="cols"><section class="glass gallery"><div class="stage">${slides[index][1]}</div><div class="actions">${slides.map(([t],i)=>`<a class="btn ${i===index?'blue':''}" href="#projects/${id}/${i}">${i>1?icon('play')+'Demo '+(i-1):t}</a>`).join('')}</div><p>${index===0?'AI-generated illustration':esc(slides[index][0])}</p><div class="chips">${p.specs.map(t=>'<b>'+esc(t)+'</b>').join('')}</div></section><article class="glass"><small>${esc(p.context)}</small><p>${esc(p.overview)}</p><h3>Method</h3><p>${esc(p.method)}</p><h3>Results</h3><p>${esc(p.result)}</p><a href="#skills">Explore related skills ↗</a></article></div>`
+ const section=(name,text)=>text?`<h3>${name}</h3><p>${esc(text)}</p>`:''
+ return `<a href="#projects">← All projects</a><h1>${esc(p.title)}</h1><div class="cols"><section class="glass gallery"><div class="stage">${slides[index][1]}</div><div class="actions">${slides.length>1?slides.map(([t],i)=>`<a class="btn ${i===index?'blue':''}" href="#projects/${id}/${i}">${esc(t)}</a>`).join(''):''}</div><p>${esc(slides[index][2])}</p><div class="chips">${p.specs.map(t=>'<b>'+esc(t)+'</b>').join('')}</div></section><article class="glass projectStory"><small>${esc(p.context)}</small><p>${esc(p.overview)}</p>${section('Method',p.method)}${section('Results',p.result)}<div class="actions">${/^https:\/\//i.test(p.url)?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">Project link ↗</a>`:''}<a href="#skills">Explore related skills ↗</a></div></article></div>`
 }
 function markdown(src){
  const render=new marked.Renderer()

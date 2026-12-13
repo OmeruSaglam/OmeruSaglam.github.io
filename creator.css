@@ -36,3 +36,23 @@
 @media(max-width:700px){nav a{font-size:10px;padding:7px 1px;letter-spacing:-.25px}nav a:nth-child(2){flex:1.26}}
 @media(max-width:370px){nav a{font-size:9px;letter-spacing:-.45px}}
 
+.projectTools,.projectSave,.editPicture{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.projectTools label{flex:1 0 210px;min-width:0;margin:6px 0}
+.projectTools select{overflow:hidden;text-overflow:ellipsis}
+#projectFields section{min-width:0}
+.projectSample{margin-top:16px;overflow-wrap:anywhere}
+.projectSample img{width:100%;aspect-ratio:2.45;object-fit:cover;border-radius:14px;margin-bottom:8px}
+.projectSample h3{margin:4px 0 0}
+.editPicture img{width:70px;height:60px;border-radius:12px;object-fit:cover}
+.editPicture label{flex:1;min-width:80px}
+.editVideo{border-top:1px solid #8cc4dc;padding:8px 0 14px}
+.projectSave{position:sticky;bottom:-22px;background:#edfbff;border-top:1px solid #aad7ec;padding:14px 0;margin-top:18px;z-index:2}
+#projectMsg{flex:1 1 200px;color:#0b577c;font-weight:600}
+#deleteProject{color:#8e2745}
+#editor button:disabled{opacity:.55;cursor:default}
+.projectStory p{white-space:pre-wrap}
+.projectStory,.gallery,.card,[data-view=projects] h1{overflow-wrap:anywhere}
+.gallery .diagram{flex-wrap:wrap;height:auto}
+.gallery .diagram b{max-width:100%}
+.gallery .stage img{max-height:58vh;object-fit:contain}
+@media(max-width:760px){.projectSave{bottom:-13px;gap:5px;padding:8px 0}.projectSave button,.projectTools button{font-size:13px;padding:7px 10px}.projectSave .actions{gap:6px}.projectSave{font-size:13px}}

@@ -7,25 +7,27 @@
 <meta name="description" content="Ömer Sağlam’s photonics portfolio, optical test projects and interactive skill map.">
 <title>Ömer Sağlam · Photonics</title>
 <link rel="icon" href="./assets/orb.svg">
-<link rel="stylesheet" href="./style.css">
-<script defer src="./assets/marked.js"></script>
-<script defer src="./data.js"></script>
-<script defer src="./optics.js"></script>
-<link rel="stylesheet" href="./tree.css">
-<link rel="stylesheet" href="./orbit.css">
-<link rel="stylesheet" href="./companion.css">
-<script defer src="./progress.js"></script>
-<script defer src="./sounds.js"></script>
-<script defer src="./tree.js"></script>
-<script defer src="./map-editor.js"></script>
-<script defer src="./orbit.js"></script>
-<link rel="stylesheet" href="./creator.css">
-<script defer src="./omer-settings.js"></script>
-<script defer src="./creator.js"></script>
-<script defer src="./app.js"></script>
-<script defer src="./studio.js"></script>
-<script defer src="./avatar.js"></script>
-<script defer src="./companion.js"></script>
+<link rel="stylesheet" href="./style.css?v=424cf0358077">
+<script defer src="./assets/marked.js?v=0db7abc826b5"></script>
+<script defer src="./data.js?v=ac9f1d496ec3"></script>
+<script defer src="./optics.js?v=d9222216553b"></script>
+<link rel="stylesheet" href="./tree.css?v=c151b4469ae5">
+<link rel="stylesheet" href="./orbit.css?v=0ee288860ce5">
+<link rel="stylesheet" href="./companion.css?v=bbcbd8c91afc">
+<script defer src="./progress.js?v=9b923677b1f9"></script>
+<script defer src="./sounds.js?v=775a6559f9bd"></script>
+<script defer src="./tree.js?v=0a7322aaf084"></script>
+<script defer src="./map-editor.js?v=9a1f9ac79471"></script>
+<script defer src="./orbit.js?v=9928564e218f"></script>
+<link rel="stylesheet" href="./creator.css?v=109fecd4dc46">
+<script defer src="./omer-settings.js?v=1d097e30792d"></script>
+<script defer src="./creator.js?v=adf4b1f55174"></script>
+<script defer src="./projects.js?v=df40b015d872"></script>
+<script defer src="./project-editor.js?v=ff288923d238"></script>
+<script defer src="./app.js?v=e5b1c3c67699"></script>
+<script defer src="./studio.js?v=b02330da0b92"></script>
+<script defer src="./avatar.js?v=860973aa1ba9"></script>
+<script defer src="./companion.js?v=87d08171f1f6"></script>
 </head>
 <body>
 <div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -37,7 +39,28 @@
 <button id="studio" class="orb" title="Creator Mode (Alt + S)" aria-label="Creator Mode"></button>
 </div>
 </header>
-<main tabindex="-1"></main>
+<main tabindex="-1">
+<section class="glass" id="startup">
+<h1>Ömer Sağlam</h1>
+<p>Photonics Engineer · Joensuu, Finland</p>
+<p id="startupMessage" role="status">Loading portfolio…</p>
+<div class="actions"><a class="btn blue" href="./assets/cv.pdf">View CV (PDF)</a>
+<a class="btn" href="mailto:omerusaglam@hotmail.com">Email me</a>
+<a hidden id="retryPortfolio" href="./">Reload portfolio</a></div>
+</section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const message=document.getElementById('startupMessage')
+ if(!message)return
+ message.textContent='The interactive portfolio could not start. You can still view my CV or contact me.'
+ const retry=document.getElementById('retryPortfolio')
+ const url=new URL(location.href)
+ url.searchParams.set('refresh',Date.now())
+ retry.href=url.href
+ retry.hidden=false
+})
+</script>
 <footer></footer>
 <dialog><div class="bar"><strong id="caption"></strong><button class="orb" id="close" aria-label="Close">×</button></div><div id="inside"></div></dialog>
 <noscript>Enable JavaScript to explore this portfolio.</noscript>
