@@ -1,0 +1,30 @@
+#miniOmer{position:fixed;left:0;top:0;width:clamp(68px,6.1vw,98px);height:auto;aspect-ratio:100/180;min-height:0;z-index:15;cursor:grab;user-select:none;touch-action:none;background:none;box-shadow:none;padding:0;border:0;border-radius:45%;transition:none;display:block;-webkit-tap-highlight-color:transparent}
+#miniOmer[hidden],body:has(dialog[open]) #miniOmer,body:has(#editing:not([hidden])) #miniOmer{display:none}
+#miniOmer:active{cursor:grabbing}
+#miniOmer canvas,#miniOmer.stillRig:after{position:absolute;width:260%;height:155.55556%;top:-15.55556%;left:-80%;pointer-events:none;filter:drop-shadow(0 1px 1px #00234e44)}
+#miniOmer.stillRig:after{content:"";transform:scaleX(var(--side,1));background:url('./assets/mini-omer.webp');background-size:800% 1200%;background-position:calc(var(--frame)*100%/7) calc(var(--row)*100%/11)}
+#miniOmer:before{content:"";position:absolute;bottom:-2%;left:13%;width:74%;height:6%;border-radius:50%;background:radial-gradient(ellipse,#0e254b61,transparent 71%)}
+#miniOmer:is([data-action=sit],[data-action=carry],[data-action=fall]):before{display:none}
+#miniOmer[data-action=sit]:not(.stillRig):after{content:"";position:absolute;inset:85% 12% -26%}
+#petToggle[aria-pressed=true]{color:white}
+@media(max-width:700px){#miniOmer{width:53px}.tools{gap:5px}}
+@media(max-width:380px){header .tools .orb{width:31px;height:31px}}
+[data-view=skills] #miniOmer{width:56px}
+@media(max-width:710px){[data-view=skills] #miniOmer{width:36px}}
+
+#omerSpeech,#omerActions{
+ position:fixed;z-index:16;max-width:calc(100vw - 16px);width:218px;padding:12px 15px;
+ background:linear-gradient(165deg,#fff,#e3f8ff 85%);border:1px solid white;
+ border-radius:20px;box-shadow:0 6px 21px #003d6a33,inset 0 -3px 6px #79c9ec4d;
+ color:#104468;font:600 14px/1.36 system-ui,sans-serif;text-align:center
+}
+#omerSpeech{pointer-events:none}
+#omerSpeech:after{content:"";position:absolute;left:var(--tip);bottom:-7px;transform:translateX(-50%) rotate(45deg);width:13px;height:13px;background:#e3f8ff}
+#omerSpeech.below:after{top:-7px;background:white}
+#omerActions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px;width:244px}
+#omerActions button{background:linear-gradient(white,#bee8fc);border:1px solid #79bfda;border-radius:22px;color:#0c436b;font:inherit;font-size:13px;padding:7px 3px;cursor:pointer}
+#omerActions button:last-child{grid-column:span 2}
+#omerActions button:is(:hover,:focus-visible){background:#1279ad;color:white}
+:is(#omerSpeech,#omerActions)[hidden],body:has(dialog[open],#editing:not([hidden])) :is(#omerSpeech,#omerActions){display:none}
+@media(prefers-reduced-motion:no-preference){#omerSpeech,#omerActions{animation:omerPop .32s cubic-bezier(.22,1.52,.42,1)}}
+@keyframes omerPop{from{opacity:0;transform:translateY(7px) scale(.86)}}

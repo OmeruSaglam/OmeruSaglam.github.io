@@ -1,0 +1,77 @@
+body[data-view=skills]:has(.explorer) .landscape{
+ background:radial-gradient(ellipse at 50% 30%,#faffff 1%,#e0f6ff90 44%,transparent 72%),radial-gradient(ellipse at 86% 60%,#7ef4ca80,transparent 58%),linear-gradient(160deg,#72c7ff,#cbedff 50%,#6fd8f5);
+}
+body[data-view=skills]:has(.explorer) .landscape:after{inset:0;background:radial-gradient(ellipse 96% 44% at 45% 112%,#fff9,transparent 99%,#ffffffb0 99.3%,transparent 100%),radial-gradient(ellipse 90% 45% at 65% 109%,#ffffff6b,transparent 99%,#ffffffb0 99.4%,transparent 100%)}
+.explorer .mapTitle{padding-top:22px}
+.explorer .mapTools{margin-left:auto;order:2;flex:0 0 auto}
+.explorer #score{order:1;flex:0 0 auto}
+@media(max-width:550px){.explorer #score{margin:0}.explorer .mapTools{gap:4px}}
+@media(max-width:368px){.explorer #score{order:3;flex:0 0 100%}}
+#trail{width:var(--width);display:flex;align-items:center;margin:10px auto 0;gap:6px;flex-wrap:wrap;font-size:19px;color:#52738f}
+#trail button{background:none;border:none;box-shadow:none;padding:4px 6px;font-size:15px;color:#255b88;min-height:30px}
+#trail button[aria-current]{background:#ffffffa8;padding:5px 13px;color:#063562;box-shadow:inset 0 1px 2px #fff}
+#cosmos{flex:1;position:relative;overflow:clip;touch-action:none;user-select:none;isolation:isolate;outline:none;cursor:grab}
+#cosmos:active{cursor:grabbing}
+#cosmos canvas,#planets{position:absolute;inset:0;width:100%;height:100%}
+#cosmos:focus-visible{outline:2px solid #24a1f2;outline-offset:-3px}
+#cosmos .planet{position:absolute;left:0;top:0;width:var(--diameter);height:var(--diameter);box-shadow:none;border:0;background:none;color:white;padding:0;min-height:0;transition:none;overflow:visible;will-change:transform;white-space:normal;display:grid;place-items:center}
+.sphere{height:100%;width:100%;position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;border:2px solid #fffffff5;
+ background:radial-gradient(ellipse 55% 34% at 46% 9%,#fff 1%,#ffffff70 58%,transparent 65%),radial-gradient(ellipse at 54% 107%,#fff 0%,color-mix(in srgb,var(--tone) 50%,#9effff) 20%,transparent 49%),radial-gradient(circle at 54% 45%,color-mix(in srgb,var(--tone) 80%,#fff),var(--tone) 57%,color-mix(in srgb,var(--tone) 80%,#031956) 77%,#d7f6ff);
+ box-shadow:inset 0 -3px 6px #ffffff94,inset 0 1px 6px #fff,0 0 0 1px var(--tone),0 0 0 6px #ffffff60,0 10px 24px -8px var(--tone),0 0 70px -12px var(--tone);transition:scale .32s cubic-bezier(.16,1.9,.45,1)}
+.sphere>svg{width:48%;height:48%;filter:drop-shadow(0 2px 3px #00325a69)}
+.planet:hover .sphere,.planet:focus-visible .sphere{scale:1.08}
+.planet:active .sphere{scale:.95}
+.planet:not(.leaf) .sphere:before{content:"";position:absolute;inset:-12%;border-radius:50%;background:conic-gradient(var(--tone) var(--arc),#fff9 0deg);mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));pointer-events:none}
+.primaryWorld .sphere:after,.core .sphere:after{content:"";position:absolute;inset:27% -31%;border-radius:50%;transform:rotate(-18deg);border:2px solid #ffffffee;border-top-color:transparent;border-left-color:#fff9;box-shadow:0 6px 6px -6px var(--tone);pointer-events:none}
+.primaryWorld:nth-child(2n) .sphere:after{transform:rotate(21deg)}
+.orbitName{position:absolute;top:119%;width:max-content;max-width:min(23vw,245px);line-height:1.1;text-shadow:0 0 8px white,0 1px 2px white;display:flex;align-items:center;flex-direction:column;gap:5px;color:#0b3258;overflow-wrap:anywhere}
+.orbitName strong{font-size:clamp(16px,1.58vw,23px);letter-spacing:-.04em}
+.orbitName small{font-size:15px;line-height:1.2;color:#14466d;font-weight:600}
+.primaryWorld .orbitName strong{font-size:clamp(24px,2.4vw,36px)}
+.primaryWorld .orbitName small{font-size:17px}
+.dormant .sphere{color:var(--tone);background:radial-gradient(ellipse at 40% 15%,white,#ffffffc2 33%,color-mix(in srgb,white 72%,var(--tone)));box-shadow:inset 1px 1px 8px white,0 0 0 1px var(--tone),0 5px 18px #33587c36}
+.dormant .sphere>svg{filter:none}
+.explorer .mapDock{padding-bottom:22px}
+#orbitMessage{font-weight:550;font-size:15px;color:#17416b;text-align:center}
+#outward:disabled{visibility:hidden}
+.explorer #reset3D{font-size:14px}
+@media(max-width:680px){
+ #trail{margin-top:5px;gap:1px}
+ #trail button,#trail button[aria-current]{font-size:12px;padding:4px 6px;min-height:26px}
+ .explorer .mapTitle{padding-top:12px}
+ .orbitName{max-width:31vw;gap:2px}
+ .orbitName strong{font-size:14px}
+ .orbitName small{font-size:12px}
+ .primaryWorld .orbitName strong{font-size:21px}
+ .primaryWorld .orbitName small{font-size:14px}
+ .explorer .mapDock{flex-wrap:wrap;justify-content:space-between;gap:6px;padding-bottom:10px}
+ #orbitMessage{order:-1;width:100%;font-size:12px}
+ .explorer #reset3D{font-size:12px}
+ .sphere .padlock{height:18px;width:18px;right:-5px;bottom:-4px}
+ .sphere .padlock svg{width:11px;height:11px}
+}
+@media(max-height:720px){
+ .orbitName strong{font-size:15px}
+ .orbitName small{font-size:12px}
+ .primaryWorld .orbitName strong{font-size:21px}
+ .explorer .mapDock{padding-bottom:9px}
+}
+
+
+.roaming #cosmos .planet{transition:none}
+.roaming .orbitName{max-width:184px;gap:3px;top:123%;text-shadow:0 0 2px white,0 1px 5px white,0 0 8px white}
+.roaming .orbitName strong{font-size:var(--type);line-height:1.04}
+.roaming .orbitName small{font-size:calc(var(--type) * .78);font-weight:600;background:#effdffae;padding:2px 6px;border-radius:12px}
+.roaming #trail button{display:flex;align-items:center;gap:6px;border:1px solid #fff;background:#ffffff8a;box-shadow:0 2px 4px #056c8e11;padding:6px 12px}
+.roaming #trail button:before{content:"";width:10px;height:10px;background:var(--tone);border-radius:50%}
+.roaming .planet.topic .sphere{box-shadow:inset 0 0 5px white,0 0 0 1px var(--tone),0 3px 12px -4px var(--tone)}
+.roaming .planet.topic[aria-expanded=true] .sphere{box-shadow:0 0 0 5px #fff,0 0 0 8px var(--tone),0 0 38px var(--tone)}
+.roaming #outward:disabled{visibility:visible;opacity:.53}
+.roaming #outward{margin-left:60px}
+.roaming #trail{flex-wrap:nowrap;overflow-x:auto;flex-shrink:0}
+.roaming .orbitName{cursor:pointer}
+.roaming .primaryWorld .orbitName{max-width:208px}
+.roaming .distant .planet:not(.leaf) small{display:none}
+.roaming .distant .planet:not(.leaf) .orbitName{max-width:268px}
+@media(max-width:710px){.roaming #outward{margin-left:0}.roaming #trail{gap:4px}.roaming #trail button{padding:4px 9px}.roaming #orbitMessage{font-size:11px}}
+

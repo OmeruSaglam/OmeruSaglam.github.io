@@ -5,10 +5,10 @@ const paths={
  home:'M3 11 12 3 21 11 M5 10V21H10V14H14V21H19V10',
  experience:'M3 7H21V20H3ZM9 7V4H15V7M3 12Q12 16 21 12M12 12V15',
  projects:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
+ photos:'M3 5H21V19H3Z M3 16L9 10L14 15L17 12L21 16 M16 9a1 1 0 1 0 0-.01',
  journal:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',
- lab:'M9 3H15M10 3V10L4 20Q4 21 6 21H18Q20 21 20 20L14 10V3M8 14H16',
  lock:'M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 15V17',
- xr:'M3 7Q12 5 21 7L22 15Q21 20 16 17L13 14H11L8 17Q3 20 2 15ZM7 11H8M16 11H17',
+ skills:'M12 21V13M12 16L5 10M12 16L19 10M12 12V6M2 7H7V12H2ZM17 7H22V12H17ZM9 2H15V7H9Z',
  mute:'M3 9H7L12 5V19L7 15H3ZM16 10L21 15M21 10L16 15',
  audio:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18',
  arrow:'M4 12H20M14 6L20 12 14 18',download:'M12 3V15M7 10L12 15 17 10M4 16V21H20V16',
@@ -16,14 +16,13 @@ const paths={
  mail:'M2 5H22V19H2ZM2 6L12 14 22 6',play:'M6 4L20 12 6 20Z'
 }
 const icon=k=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
-const pages={home:'Home',experience:'Experience',projects:'Projects',journal:'Journal',lab:'Optical Lab'}
+const pages={home:'Home',experience:'Experience',projects:'Projects',photos:'Photos',journal:'Journal',skills:'Skill Tree'}
 const main=$('main'),dlg=$('dialog'),inside=$('#inside'),P=profile
 $('.brand span').textContent=P.name
 $('nav').innerHTML=Object.entries(pages).map(([id,t])=>`<a href="#${id}">${icon(id)}${t}</a>`).join('')
 $('#sound').innerHTML=icon('mute')
 $('#studio').innerHTML=icon('lock')
-$('#xr').innerHTML=icon('xr')+' XR <i></i>'
-$('footer').innerHTML=`<span>${esc(P.name)} · ${esc(P.location)}</span><div><a href="mailto:${esc(P.email)}">${icon('mail')} Email</a><a href="${esc(P.linkedin)}">LinkedIn ↗</a><a href="${esc(P.github)}">GitHub ↗</a></div><small>AI-generated concept artwork</small>`
+$('footer').innerHTML=`<span>${esc(P.name)} · ${esc(P.location)}</span><div><a href="mailto:${esc(P.email)}">${icon('mail')} Email</a><a href="${esc(P.linkedin)}">LinkedIn ↗</a><a href="${esc(P.github)}">GitHub ↗</a></div><small><a href="#home">Back to home ↑</a></small>`
 let enabled=false,ac,tag='All',posts=[],loadError=false
 const files=new Map()
 function show(title,html,wide=false){
@@ -34,25 +33,9 @@ function show(title,html,wide=false){
  inside.scrollTop=0
 }
 $('#close').onclick=()=>dlg.close()
-dlg.onclose=()=>{inside.replaceChildren();if(typeof releaseDemo==='function')releaseDemo()}
+dlg.onclose=()=>{if(dlg.open)return;inside.replaceChildren();if(typeof releaseDemo==='function')releaseDemo();orbitScene?.request()}
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
-$('#sound').onclick=()=>{
- enabled=!enabled
- $('#sound').innerHTML=icon(enabled?'audio':'mute')
- $('#sound').setAttribute('aria-pressed',enabled)
-}
-document.addEventListener('click',e=>{
- if(!enabled||!e.target.closest('button,a,summary')||!window.AudioContext)return
- ac??=new AudioContext()
- const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime
- o.frequency.setValueAtTime(640,t);o.frequency.exponentialRampToValueAtTime(1360,t+.075)
- g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0001,t+.21)
- o.connect(g).connect(ac.destination);o.start();o.stop(t+.22)
-})
-$('#xr').onclick=()=>{
- const on=document.body.classList.toggle('hud')
- $('#xr').setAttribute('aria-pressed',on);redraw()
-}
+wireSound()
 const cvBtn=`<button data-cv>${icon('download')}Download CV (PDF)</button>`
 const cards=()=>P.projects.map(p=>`<a class="glass card" href="#projects/${p.id}"><img src="./assets/media/${p.image}" alt=""><div><small>${esc(p.type)}</small><h3>${esc(p.title)}</h3></div><b>↗</b></a>`).join('')
 function home(){
@@ -80,7 +63,7 @@ function project(id){
  if(p.demo)slides.push([p.demo==='ring'?'Illustrative Lorentzian drop-port response at 1550 nm. This curve is simulated.':'Idealized 4f relay with equal focal lengths. This thin-lens model illustrates inversion.',interactiveDemo(p.demo)])
  let index=Number(location.hash.split('/')[2])||0
  if(!slides[index])index=0
- return `<a href="#projects">← All projects</a><h1>${esc(p.title)}</h1><div class="cols"><section class="glass gallery"><div class="stage">${slides[index][1]}</div><div class="actions">${slides.map(([t],i)=>`<a class="btn ${i===index?'blue':''}" href="#projects/${id}/${i}">${i>1?icon('play')+'Demo '+(i-1):t}</a>`).join('')}</div><p>${index===0?'AI-generated illustration':esc(slides[index][0])}</p><div class="chips">${p.specs.map(t=>'<b>'+esc(t)+'</b>').join('')}</div></section><article class="glass"><small>${esc(p.context)}</small><p>${esc(p.overview)}</p><h3>Method</h3><p>${esc(p.method)}</p><h3>Results</h3><p>${esc(p.result)}</p><a href="#lab">Open refraction lab ↗</a></article></div>`
+ return `<a href="#projects">← All projects</a><h1>${esc(p.title)}</h1><div class="cols"><section class="glass gallery"><div class="stage">${slides[index][1]}</div><div class="actions">${slides.map(([t],i)=>`<a class="btn ${i===index?'blue':''}" href="#projects/${id}/${i}">${i>1?icon('play')+'Demo '+(i-1):t}</a>`).join('')}</div><p>${index===0?'AI-generated illustration':esc(slides[index][0])}</p><div class="chips">${p.specs.map(t=>'<b>'+esc(t)+'</b>').join('')}</div></section><article class="glass"><small>${esc(p.context)}</small><p>${esc(p.overview)}</p><h3>Method</h3><p>${esc(p.method)}</p><h3>Results</h3><p>${esc(p.result)}</p><a href="#skills">Explore related skills ↗</a></article></div>`
 }
 function markdown(src){
  const render=new marked.Renderer()
@@ -104,16 +87,16 @@ function route(){
  if(dlg.open)dlg.close()
  let [key,id]=location.hash.slice(1).split('/')
  if(!Object.hasOwn(pages,key))key='home'
+ if(key!=='skills'){editMode=false;linkMode=false;sourceId=null}
  try{id=decodeURIComponent(id||'')}catch{id=''}
  document.body.dataset.view=key
  document.title=pages[key]+' · '+P.name
  $$('nav a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
- main.innerHTML=({home,experience,projects:project,journal,lab})[key](id)
- if(key==='lab')bindLab()
+ main.innerHTML=({home,experience,projects:project,photos,journal,skills})[key](id)
  if($('#model'))bindModel()
  window.scrollTo(0,0);main.focus({preventScroll:true})
  if(!reduced.matches)main.animate([{opacity:.3,transform:'translateY(14px) scale(.989)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.15,.83,.3,1.14)'})
- redraw()
+ if(key==='skills')bindTree()
 }
 main.onclick=e=>{
  const b=e.target.closest('button')

@@ -5,10 +5,13 @@ try{draft=JSON.parse(localStorage.getItem(draftKey))||draft}catch{}
 function releaseDemo(){if(demoUrl)URL.revokeObjectURL(demoUrl);demoUrl=''}
 function studio(mode='video'){
  releaseDemo()
- show('Creator Mode',`<div class="actions"><button id="vtab" class="${mode==='video'?'blue':''}">Video studio</button><button id="ptab" class="${mode==='post'?'blue':''}">Journal composer</button></div><p>Private preview in this browser. Publishing requires a GitHub commit.</p><div id="editor"></div>`,true)
+ show('Creator Mode',`<div class="actions"><button id="vtab" class="${mode==='video'?'blue':''}">Video studio</button><button id="ptab" class="${mode==='post'?'blue':''}">Journal composer</button><button id="photosTab" class="${mode==='photos'?'blue':''}">Photos</button><button id="omerTab" class="${mode==='omer'?'blue':''}">Mini Ömer</button><button id="ttab">Skill tree editor</button></div><p>Private preview in this browser. Publishing requires a GitHub commit.</p><div id="editor"></div>`,true)
+ $('#ttab').onclick=()=>{dlg.close();editMode=true;linkMode=false;sourceId=null;if(location.hash==='#skills')route();else location.hash='skills'}
  $('#vtab').onclick=()=>studio()
  $('#ptab').onclick=()=>studio('post')
- if(mode==='video')videoEditor();else postEditor()
+ $('#photosTab').onclick=()=>studio('photos')
+ $('#omerTab').onclick=()=>studio('omer')
+ ;({video:videoEditor,post:postEditor,photos:photoEditor,omer:omerEditor})[mode]()
 }
 $('#studio').onclick=()=>studio()
 addEventListener('keydown',e=>{if(e.altKey&&e.code==='KeyS'){e.preventDefault();if(dlg.open)dlg.close();else studio()}})

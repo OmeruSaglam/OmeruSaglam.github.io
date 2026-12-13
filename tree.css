@@ -1,0 +1,169 @@
+@media(pointer:fine){
+ body,dialog{cursor:url("./assets/bubble.svg") 2 2,auto}
+ a,button,summary,select,input[type=range],#drop,nav a,.btn{cursor:url("./assets/bubble-link.svg") 14 3,pointer}
+}
+@media(min-width:1061px) and (max-width:1280px){nav a{font-size:13px;padding:10px 9px;gap:5px}}
+@media(max-width:700px){nav a{font-size:clamp(9px,2.4vw,11px);padding:7px 1px}}
+@media(max-width:375px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav a{flex-direction:row;font-size:11px}}
+.gem{display:grid;place-items:center;position:relative;width:64px;height:64px;border-radius:50%;background:radial-gradient(ellipse 66% 40% at 50% 9%,white,#fff5 69%,transparent 73%),radial-gradient(circle at 50% 100%,var(--light),var(--accent) 70%);box-shadow:0 0 0 2px var(--accent),0 0 0 5px #ffffffcc,0 6px 14px #002d6544,inset 0 1px 4px white;border:2px solid white;color:white;transition:transform .28s cubic-bezier(.15,1.8,.4,1)}
+.gem svg{width:31px;height:31px;filter:drop-shadow(0 1px 2px #032a69a6)}
+[data-skill]:hover .gem{transform:scale(1.09)}
+.padlock{position:absolute;bottom:-4px;right:-5px;background:#466277db;color:white;border:2px solid white;border-radius:50%;height:24px;width:24px;display:grid;place-items:center}
+.padlock svg{width:14px;height:14px}
+.dots{padding:1px 7px;background:#f4fdffed;border-radius:10px;z-index:1}
+.nodeName{margin-top:3px}
+.dots{display:flex;gap:4px;align-items:center;font-size:11px;color:#516779;min-height:16px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#c9dbe5;box-shadow:inset 0 1px 2px #103d5838}
+.dots i.filled{background:var(--accent)}
+.quest{background:var(--mist);padding:15px;border-radius:16px;border:1px solid white}
+.levels{gap:7px}
+.levels button{padding:9px 13px;min-height:36px;font-size:14px}
+.skillHead{padding:6px}
+.spark{position:absolute;color:#ffcf32;font-size:30px;text-shadow:0 0 6px white;pointer-events:none;z-index:3}
+[data-skill]:focus{z-index:3}
+
+body[data-view=skills]{padding:0;overflow:hidden;background:#d6f6ff}
+[data-view=skills] .landscape{background:radial-gradient(ellipse at 42% 34%,#ffffffc9,transparent 58%),linear-gradient(160deg,#8bd6ff,#e6fcff 54%,#92e2ee)}
+[data-view=skills] .landscape:after{background:linear-gradient(transparent,#85d3e544)}
+[data-view=skills] header{padding-top:15px}
+[data-view=skills] footer{display:none}
+[data-view=skills]{display:flex;flex-direction:column;height:100dvh;min-height:0}
+[data-view=skills] main{padding:0;width:100%;margin:0;flex:1;min-height:0}
+[data-view=skills] header{margin-block:0;flex:none}
+.space{height:100%;display:flex;flex-direction:column;position:relative;isolation:isolate}
+.mapTitle,.mapTools,#editing:not([hidden]),.mapDock,.legend,.zoom,.formEnd,.skillHead,.levels{display:flex;align-items:center;gap:10px}
+.mapTitle,.mapDock{width:var(--width);margin:0 auto}
+.mapTitle{padding:20px 0 0}
+.mapTitle h1{font-size:clamp(28px,3vw,46px);margin:0}
+#score{font-size:14px;color:#0b537d;font-weight:650}
+.mapTools{margin-left:auto}
+.space button:not([data-id]),.mapTools select{padding:9px 16px;font-size:14px;min-height:38px}
+.mapTools select{width:155px;margin:0;color:var(--ink);border-radius:25px;background:#ffffffb8}
+#editing:not([hidden]){flex-wrap:wrap;width:var(--width);margin:10px auto 0}
+#editing button:disabled{opacity:.48;cursor:default}
+#treeStatus{font-size:14px;color:#1c5073;width:var(--width);margin:8px auto 0}
+#spaceView{position:relative;flex:1;overflow:clip;touch-action:none;user-select:none;cursor:grab;outline:none;min-height:0;background-image:radial-gradient(#198fc243 1px,transparent 1.3px);background-size:35px 35px;mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+#spaceView:focus-visible{outline:2px solid #289dcf;outline-offset:-3px}
+#spaceView.moving,#spaceView.moving *{cursor:grabbing!important}
+#world{transform-origin:0 0;position:absolute;inset:0 auto auto 0;will-change:transform}
+#threads{position:absolute;width:1px;height:1px;overflow:visible;pointer-events:none;fill:none;stroke-linecap:round}
+.spoke{stroke-width:2;opacity:.34}
+.trail{stroke-width:3;opacity:.54}
+.active{stroke-width:4;filter:drop-shadow(0 0 5px #fff)}
+.bridge{stroke-dasharray:6 8;opacity:.63;animation:pulseLine 7s linear infinite}
+@keyframes pulseLine{to{stroke-dashoffset:-84}}
+#objects button{position:absolute;display:flex;flex-direction:column;gap:0;box-shadow:none;background:none;border:none;padding:0;transform:translate(-50%,-50%);overflow:visible;white-space:normal;text-align:center;--light:color-mix(in srgb,var(--accent) 25%,white);--mist:color-mix(in srgb,var(--accent) 12%,white)}
+#objects .hub{width:154px;height:154px;border-radius:100%;background:radial-gradient(ellipse 52% 25% at 50% 15%,#ffffffed,#ffffff35 85%,transparent 89%),radial-gradient(ellipse at 50% 100%,var(--light),var(--accent) 55%,var(--accent));box-shadow:inset 0 0 10px 3px #ffffff90,0 0 0 4px #ffffffa8,0 0 0 6px var(--accent),0 0 0 15px #ffffff66,0 0 65px var(--accent);color:white;text-shadow:0 1px 5px #03395377}
+.hub:before,.hub:after{content:"";position:absolute;inset:-26px;border-radius:100%;border:2px solid var(--accent);opacity:.2;pointer-events:none}
+.hub:after{inset:-155px;opacity:.16;background:radial-gradient(var(--accent),transparent 70%);z-index:-1;border:0}
+.hub strong{font-size:23px;max-width:95%;letter-spacing:-.7px;line-height:1.04;overflow-wrap:anywhere}
+.hub small{color:white;font-size:16px;margin-top:6px}
+#objects .neuron{width:88px;height:88px;z-index:1}
+.neuron .gem{width:78px;height:78px}
+.neuron .gem svg{width:37px;height:37px}
+.neuron .gem .padlock svg{width:16px;height:16px}
+.neuron .padlock{height:27px;width:27px}
+.gem.frost{background:radial-gradient(ellipse 68% 42% at 50% 6%,white,#ffffff50 69%,transparent 76%),linear-gradient(150deg,#fff,var(--mist) 40%,var(--light) 80%,#fff);color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 0 0 6px #ffffffab,0 7px 12px #174b6734,inset 0 -3px 6px #FFFFFF}
+.frost>svg{filter:drop-shadow(0 1px 1px white)}
+.nodeName,.neuron small{position:absolute;top:calc(100% + 6px);width:max-content;max-width:205px;color:#103756;line-height:1.08;font-size:19px;font-weight:650;letter-spacing:-.35px;overflow-wrap:anywhere;text-shadow:0 0 3px white,0 0 5px white,0 0 10px white,0 1px 1px white}
+.neuron .dots,.neuron small{position:absolute;top:calc(100% + 32px);font-size:14px;background:#ffffffb5;border-radius:12px;padding:3px 6px}
+.neuron .dots i{width:9px;height:9px}
+.neuron .nodeName{pointer-events:none}
+#objects .picked .gem{outline:6px dashed var(--accent);outline-offset:12px;transform:scale(1.15)}
+#objects .neuron:hover,#objects .neuron:focus-visible{z-index:3}
+#objects .hub:hover{filter:brightness(1.1)}
+.mapDock{justify-content:space-between;padding:6px 0 18px}
+.legend{font-size:14px;font-weight:600;gap:7px}
+.legend i{width:13px;height:13px;background:linear-gradient(#51caff,#036fd2);border:1px solid white;box-shadow:0 1px 4px #136da7;border-radius:50%}
+.legend span{display:flex;margin-left:12px}
+#fit{min-width:100px}
+#plus,#minus{padding:0;width:39px;font-size:21px}
+.skillPanel{--light:#a4ecff;--mist:#dcf7ff}
+.skillHead{gap:18px;padding:6px}
+.skillHead h2{overflow-wrap:anywhere}
+.skillHead>div{flex:1;min-width:0}
+.levels,.formEnd,.skillHead{flex-wrap:wrap}
+.formEnd{position:sticky;bottom:-22px;padding:12px 0;background:#ebf9ff;z-index:2}
+.formEnd #remove{margin-left:auto;color:#983b43}
+.skillFields,.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choices label{display:flex;gap:8px;margin:0;align-items:center;overflow-wrap:anywhere}
+.choices input{width:auto;margin:0}
+.iconGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px;margin:9px 0}
+.iconGrid button,.swatch{padding:0;min-height:39px}
+.swatch{width:36px;border-radius:50%}
+#shade{height:42px;width:100px;padding:3px}
+#skillForm summary{position:relative;padding:12px 0;font-weight:bold}
+#skillForm summary:before{display:none}
+#skillForm summary:after{top:7px}
+#skillForm details{margin-bottom:20px}
+@media(max-width:760px){
+ .mapTitle{padding-top:14px;gap:6px;flex-wrap:wrap}
+ .mapTitle h1{font-size:25px}
+ .space button:not([data-id]),.mapTools select{font-size:12px;padding:6px 10px;min-height:34px}
+ #treeStatus{font-size:12px;margin-top:6px}
+ #score{font-size:12px}
+ .mapTools select{width:115px}
+ #editing:not([hidden]){gap:5px;margin-top:6px}
+ .mapDock{padding-bottom:10px;gap:5px}
+ .legend{font-size:11px;gap:3px}
+ .legend span{margin-left:3px}
+ #plus,#minus{font-size:20px;width:34px}
+ #fit{min-width:74px}
+ .zoom,.mapTools{gap:5px}
+ .formEnd{bottom:-13px}
+}
+@media(max-width:550px){
+ #score{order:3;flex:1 0 100%}
+ .legend{font-size:10px}
+ .legend i{width:9px;height:9px}
+ .legend svg{width:13px}
+ .skillFields,.choices{grid-template-columns:1fr;gap:5px}
+ .skillFields label{margin:5px 0}
+ .mapTools select{width:109px}
+ .mapTitle h1{font-size:23px}
+ .formEnd button{font-size:12px}
+ .space #publishLevels svg{display:none}
+}
+@media(max-width:360px){.mapTools select{width:90px}.legend{max-width:115px}.mapTitle h1{font-size:21px}}
+@media(max-height:570px){body[data-view=skills]{overflow:auto;height:650px}}
+.space #searchMap{padding:0;width:38px;min-height:38px}
+#matches{display:grid;gap:7px;max-height:53dvh;overflow:auto;padding:6px}
+#matches button{justify-content:space-between;text-align:left;white-space:normal;overflow-wrap:anywhere;border-radius:16px}
+#matches small{max-width:45%;text-align:right}
+#threads .bright{opacity:1;stroke-width:6;filter:drop-shadow(0 0 3px white)}
+.neuron.connected .gem{box-shadow:0 0 0 3px white,0 0 0 6px var(--accent),0 0 24px var(--accent)}
+.hub strong{font-size:clamp(16px,21px,22px);max-width:88%}
+.neuron .dots,.neuron small{pointer-events:none}
+@media(max-width:550px){
+ .space #searchMap{width:32px;min-height:32px}
+ .mapTools select{width:98px}
+ .mapTools #mode{padding-inline:7px}
+}
+@media(max-width:408px){
+ .mapTools{order:4;flex:1 0 100%;margin:0}
+ .mapTools select{flex:1}
+ #score{flex:0 1 auto;margin-left:auto}
+}
+
+/* Branch navigation */
+#branchShortcuts{display:flex;align-items:center;width:var(--width);margin:10px auto 0;gap:12px;overflow-x:auto;flex:none;padding:3px}
+#branchShortcuts button{font-size:14px;padding:5px 14px;min-height:32px;background:#ffffff75;box-shadow:none;border:1px solid #fff}
+#branchShortcuts button:before{content:"";width:11px;height:11px;border-radius:50%;background:var(--inkBranch);box-shadow:inset 0 2px 3px #ffffff90}
+#branchShortcuts .chosen{background:white;border-color:var(--inkBranch);color:var(--inkBranch)}
+#objects .proficiency{white-space:nowrap;font-size:16px;font-weight:650;color:#044679}
+@media(min-width:761px){#jump{display:none}}
+@media(max-width:760px){#branchShortcuts{display:none}}
+#topicJump{width:160px;border-radius:22px;padding:8px 10px;margin:0;font-size:14px}
+#objects .neuron{cursor:grab;transition:none}
+#objects .carried{z-index:6}
+#objects .skillCaption{position:absolute;top:100%;display:flex;flex-direction:column;align-items:center;width:max-content;max-width:184px;gap:3px;padding:4px 7px;background:#f1fcffdf;border-radius:14px;color:#053659;line-height:1.12;box-shadow:0 2px 6px #00599112;overflow-wrap:anywhere}
+.skillCaption .nodeName,.neuron .skillCaption small,.neuron .skillCaption .dots{position:static;max-width:100%;margin:0;width:auto;padding:0;text-shadow:none}
+.groupName{color:#145382;font-size:15px}
+#objects .topicMatch .gem{outline:4px solid #fff;outline-offset:3px}
+#threads .parentEdge{stroke-width:5;opacity:.92}
+#spaceView{mask-image:none}
+#objects .neuron:hover .skillCaption,#objects .neuron:focus-visible .skillCaption{background:white;box-shadow:0 4px 14px #15376535}
+#skillForm .skillFields>*{min-width:0}
+#skillForm .skillFields select{text-overflow:ellipsis}
+#parentHint{display:block;color:#115178}
+@media(max-width:760px){#topicJump{width:124px;font-size:12px;padding:5px}}

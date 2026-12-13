@@ -4,24 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#a0eaff">
-<meta name="description" content="Ömer Sağlam’s photonics portfolio, optical test projects and interactive refraction lab.">
+<meta name="description" content="Ömer Sağlam’s photonics portfolio, optical test projects and interactive skill map.">
 <title>Ömer Sağlam · Photonics</title>
 <link rel="icon" href="./assets/orb.svg">
 <link rel="stylesheet" href="./style.css">
 <script defer src="./assets/marked.js"></script>
 <script defer src="./data.js"></script>
 <script defer src="./optics.js"></script>
+<link rel="stylesheet" href="./tree.css">
+<link rel="stylesheet" href="./orbit.css">
+<link rel="stylesheet" href="./companion.css">
+<script defer src="./progress.js"></script>
+<script defer src="./sounds.js"></script>
+<script defer src="./tree.js"></script>
+<script defer src="./map-editor.js"></script>
+<script defer src="./orbit.js"></script>
+<link rel="stylesheet" href="./creator.css">
+<script defer src="./omer-settings.js"></script>
+<script defer src="./creator.js"></script>
 <script defer src="./app.js"></script>
 <script defer src="./studio.js"></script>
+<script defer src="./avatar.js"></script>
+<script defer src="./companion.js"></script>
 </head>
 <body>
 <div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>
-<canvas id="rays" aria-hidden="true"></canvas>
 <header>
 <a class="brand" href="#home"><img src="./assets/orb.svg" alt=""><span></span></a>
 <nav aria-label="Portfolio"></nav>
 <div class="tools">
-<button id="xr" aria-pressed="false" title="XR / Ray-Tracing View"></button>
 <button id="sound" class="orb" aria-label="Sound" aria-pressed="false"></button>
 <button id="studio" class="orb" title="Creator Mode (Alt + S)" aria-label="Creator Mode"></button>
 </div>
